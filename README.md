@@ -2,7 +2,7 @@
 
 A small, beginner-friendly website for a fictional library database (Books, Borrowers and Loans). It was made for a school project and is open for everyone to learn from and improve.
 
-🌐 **Live site:** https://akashasyed29.github.io/shelfwise-library/
+🌐 **Live site:** https://akashasyed29.github.io/ictsem1/
 
 ## Pages
 | Page | What it shows |
