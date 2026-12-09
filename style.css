@@ -1,0 +1,130 @@
+/* =====================================================
+   ShelfWise Library - light mode style sheet
+   Tip: the colours are all in ONE place (section 1).
+   Change a colour there and the whole website changes.
+   ===================================================== */
+
+
+/* ===== 1. Colours ===== */
+:root {
+  --orange: #f26b21;       /* main colour: buttons, active link */
+  --orange-dark: #c9500f;  /* darker orange: hover and headings */
+  --peach: #fff0e6;        /* very light orange: soft backgrounds */
+  --page: #fdf8f4;         /* page background */
+  --text: #2b2b2b;         /* normal text */
+  --grey: #6b7280;         /* less important text */
+  --line: #f0e2d8;        /* thin borders */
+}
+
+
+/* ===== 2. Page and text ===== */
+html { scroll-behavior: smooth; }   /* "Back to Top" glides up */
+body { background-color: var(--page); font-family: Arial, sans-serif; margin: 0; color: var(--text); line-height: 1.6; }
+h1, h2, h3 { color: var(--text); }
+h2 { margin-top: 0; font-size: 28px; }
+.note { color: var(--grey); font-size: 14px; }
+section { max-width: 1000px; margin: 0 auto; }
+
+
+/* ===== 3. Sidebar (the menu on the left) ===== */
+.sidebar { position: fixed; top: 0; left: 0; width: 230px; height: 100%; background-color: white; border-right: 1px solid var(--line); padding: 24px 16px; box-sizing: border-box; }
+.logo { font-size: 22px; font-weight: bold; margin-bottom: 30px; padding-left: 10px; }
+.logo span { color: var(--orange); }
+.sidebar a { display: block; padding: 12px 14px; margin-bottom: 6px; color: var(--grey); text-decoration: none; border-radius: 10px; }
+.sidebar a:hover { background-color: var(--peach); color: var(--orange-dark); }
+.sidebar a.active { background-color: var(--orange); color: white; font-weight: bold; }   /* the page you are on */
+
+/* The main area sits to the right of the sidebar */
+.main { margin-left: 230px; padding: 30px; }
+
+
+/* ===== 4. Cards, hero and stat boxes ===== */
+.card h3:first-child { margin-top: 0; }   /* no extra gap at the top of a card */
+.card { background-color: white; border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+.hero { background: linear-gradient(135deg, #f26b21, #f78f4f); color: white; padding: 32px; border-radius: 14px; margin-bottom: 20px; }
+.hero h2 { color: white; font-size: 30px; margin-bottom: 8px; }
+.hero b { text-decoration: underline; }
+.hero p { margin: 0; }
+
+.row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; }   /* puts boxes side by side */
+.row .card { margin-bottom: 0; }
+
+.stat { flex: 1; min-width: 150px; text-align: center; border-top: 4px solid var(--orange); }
+.stat b { display: block; font-size: 34px; color: var(--orange-dark); }
+.stat h3 { margin: 0 0 6px; }
+
+/* The "return status" bar */
+.meter { background-color: var(--line); border-radius: 8px; height: 14px; }
+.meter div { background-color: var(--orange); border-radius: 8px; height: 14px; }
+
+/* Big clickable boxes on the Home page */
+.link-card { display: block; flex: 1; min-width: 200px; color: var(--text); text-decoration: none; transition: transform 0.2s; }
+.link-card h3 { margin: 0 0 4px; }
+.link-card p { margin: 0; }
+.link-card:hover { transform: translateY(-4px); border-color: var(--orange); }
+
+
+/* ===== 5. Tables ===== */
+/* .table-wrap is the white rounded box around every table */
+.table-wrap { background-color: white; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+.row .table-wrap { flex: 1; min-width: 220px; align-self: flex-start; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--line); }
+th { background-color: var(--peach); color: var(--orange-dark); font-size: 13px; text-transform: uppercase; }
+tr:last-child td { border-bottom: none; }   /* no line under the last row */
+tr:hover td { background-color: #fff8f3; }
+
+/* Small coloured labels */
+.yes, .no { padding: 2px 10px; border-radius: 12px; font-size: 13px; font-weight: bold; }
+.yes { background-color: #e1f5e8; color: #1e7a46; }   /* Returned = green */
+.no { background-color: #fde6d8; color: #b4440d; }    /* Not Returned = orange */
+.badge { color: white; padding: 2px 10px; border-radius: 6px; font-size: 13px; }
+.fiction { background-color: #6a4c93; }
+.science { background-color: #2a7f9e; }
+.history { background-color: #a86b16; }
+.technology { background-color: #2f7d5b; }
+
+
+/* ===== 6. Form ===== */
+form { max-width: 600px; background-color: white; padding: 24px; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); margin-bottom: 30px; }
+label { display: block; margin-bottom: 6px; font-weight: bold; }
+input, select { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #d6cdc5; border-radius: 8px; box-sizing: border-box; font-size: 15px; }
+input:focus, select:focus { outline: 2px solid var(--orange); border-color: var(--orange); }   /* orange glow when you click a box */
+button { background-color: var(--orange); color: white; padding: 12px 22px; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; }
+button:hover { background-color: var(--orange-dark); }
+
+
+/* ===== 7. Links, SQL boxes and findings ===== */
+.button-link { display: inline-block; background-color: var(--orange); color: white; padding: 12px 20px; text-decoration: none; border-radius: 8px; margin-bottom: 20px; }
+.button-link:hover { background-color: var(--orange-dark); }
+.sidebar a:focus-visible, .button-link:focus-visible, button:focus-visible { outline: 3px solid var(--orange-dark); outline-offset: 3px; }
+.sidebar a, button, .button-link { transition: background-color 0.3s; }   /* smooth colour change on hover */
+
+pre { background-color: var(--peach); color: var(--text); border-left: 5px solid var(--orange); padding: 14px; border-radius: 8px; font-family: Consolas, monospace; font-size: 13px; white-space: pre-wrap; }
+
+.finding { background-color: var(--peach); border-left: 5px solid var(--orange); border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; }
+.limit { background-color: #fdecec; border-left-color: #c0392b; }
+
+footer { text-align: center; color: var(--grey); font-size: 14px; padding: 20px 0 10px; }
+
+
+/* ===== 8. Loan table search ===== */
+.table-controls { display: flex; gap: 12px; align-items: center; margin: 10px 0 4px; }
+.table-controls input { flex: 1; width: auto; margin-bottom: 0; }
+.table-controls select { width: 190px; margin-bottom: 0; }
+.table-message { color: var(--grey); font-size: 14px; margin: 6px 0 10px; }
+#loansTable { min-width: 620px; }
+#loansTable tr[hidden], #noResultsRow[hidden] { display: none; }
+#noResultsRow td { text-align: center; color: var(--orange-dark); background-color: var(--peach); font-weight: bold; }
+
+
+/* ===== 9. Small screens (phones and small windows) ===== */
+@media (max-width: 800px) {
+  /* The sidebar becomes a menu at the top of the page */
+  .sidebar { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 14px; }
+  .logo { margin-bottom: 12px; }
+  .sidebar a { display: inline-block; margin-right: 4px; }
+  .main { margin-left: 0; padding: 16px; }
+  .table-controls { display: block; }
+  .table-controls input, .table-controls select { width: 100%; margin-bottom: 10px; }
+}

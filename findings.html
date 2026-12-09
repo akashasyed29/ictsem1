@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShelfWise — Collection and Loans</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="logo">📖 ShelfWise <span>Library</span></div>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="categories.html">📚 Book Categories</a>
+    <a href="entry.html">📝 Loan Entry Form</a>
+    <a href="findings.html" class="active">📊 Findings</a>
+  </nav>
+</div>
+
+<div class="main" id="top">
+<section id="findings">
+  <h2>Findings</h2>
+
+  <div class="card">
+    <h3>Query 1: unreturned loans before 2026-10-01</h3>
+    <pre>SELECT l.loan_id, l.book_id, b.title, l.borrower_code, l.loan_date
+FROM Loans l JOIN Books b ON b.book_id = l.book_id
+WHERE l.return_status = 'Not Returned'
+  AND l.loan_date &lt; '2026-10-01'   -- change the date here
+ORDER BY l.loan_date;</pre>
+    <div class="table-wrap"><table>
+      <tr><th>Loan ID</th><th>Book ID</th><th>Title</th><th>Borrower</th><th>Date</th></tr>
+      <tr><td>L002</td><td>B03</td><td>Quantum Kitchen</td><td>BR102</td><td>2026-09-04</td></tr>
+      <tr><td>L004</td><td>B01</td><td>The Silent Orchard</td><td>BR104</td><td>2026-09-08</td></tr>
+      <tr><td>L006</td><td>B07</td><td>Code for Curious Minds</td><td>BR105</td><td>2026-09-12</td></tr>
+      <tr><td>L010</td><td>B08</td><td>Networks Unplugged</td><td>BR107</td><td>2026-09-24</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>Query 2: compare book B01 and book B07</h3>
+    <pre>SELECT l.book_id, l.loan_id, l.borrower_code, l.loan_date, l.return_status
+FROM Loans l
+WHERE l.book_id IN ('B01', 'B07')   -- change the two book IDs here
+ORDER BY l.book_id, l.loan_date;</pre>
+    <div class="row">
+      <div class="table-wrap"><table>
+        <tr><th colspan="4">B01 — The Silent Orchard (6 loans)</th></tr>
+        <tr><td>L001</td><td>BR101</td><td>2026-09-02</td><td><span class="yes">Returned</span></td></tr>
+        <tr><td>L004</td><td>BR104</td><td>2026-09-08</td><td><span class="no">Not Returned</span></td></tr>
+        <tr><td>L009</td><td>BR103</td><td>2026-09-21</td><td><span class="yes">Returned</span></td></tr>
+        <tr><td>L013</td><td>BR105</td><td>2026-10-03</td><td><span class="no">Not Returned</span></td></tr>
+        <tr><td>L018</td><td>BR106</td><td>2026-10-18</td><td><span class="yes">Returned</span></td></tr>
+        <tr><td>L021</td><td>BR107</td><td>2026-10-27</td><td><span class="yes">Returned</span></td></tr>
+      </table></div>
+      <div class="table-wrap"><table>
+        <tr><th colspan="4">B07 — Code for Curious Minds (5 loans)</th></tr>
+        <tr><td>L003</td><td>BR103</td><td>2026-09-05</td><td><span class="yes">Returned</span></td></tr>
+        <tr><td>L006</td><td>BR105</td><td>2026-09-12</td><td><span class="no">Not Returned</span></td></tr>
+        <tr><td>L011</td><td>BR101</td><td>2026-09-27</td><td><span class="yes">Returned</span></td></tr>
+        <tr><td>L015</td><td>BR102</td><td>2026-10-09</td><td><span class="no">Not Returned</span></td></tr>
+        <tr><td>L019</td><td>BR108</td><td>2026-10-21</td><td><span class="yes">Returned</span></td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Three findings and one limitation</h3>
+    <p class="note">The findings below are based on the results of the two queries shown above and the project's sample records.</p>
+    <div class="finding"><b>Finding 1.</b> Before 2026-10-01, 4 of the 11 loans were not returned: L002, L004, L006 and L010. The oldest is L002 (book B03, borrower BR102, borrowed on 2026-09-04).</div>
+    <div class="finding"><b>Finding 2.</b> B01 has 6 loans with 2 not returned (L004, L013); B07 has 5 loans with 2 not returned (L006, L015). B01 is borrowed more often, but B07 has the higher not-returned rate (40% compared with 33%).</div>
+    <div class="finding"><b>Finding 3.</b> Fiction is the most borrowed category with 8 of 21 loans (B01 = 6, B02 = 2). Borrower BR105 has two loans (L006 and L013) and both are not returned.</div>
+    <div class="finding limit"><b>Limitation.</b> The dataset is very small (only 21 loans and 8 books). One extra unreturned loan changes a percentage a lot (B07 would go from 40% to 50%), so these results may be chance and do not show real borrowing habits.</div>
+  </div>
+  <a href="#top" class="button-link">Back to Top</a>
+</section>
+
+<footer>All books, borrowers and loans are fictional and created for demonstration only.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShelfWise — Collection and Loans</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="logo">📖 ShelfWise <span>Library</span></div>
+  <nav>
+    <a href="index.html" class="active">🏠 Home</a>
+    <a href="categories.html">📚 Book Categories</a>
+    <a href="entry.html">📝 Loan Entry Form</a>
+    <a href="findings.html">📊 Findings</a>
+  </nav>
+</div>
+
+<div class="main" id="top">
+<section id="home">
+  <div class="hero">
+    <h2>What do our <b>loans</b> say about our readers?</h2>
+    <p>A small library database containing fictional book, borrower, and loan records. Two queries help analyze the sample records and produce three key findings.</p>
+  </div>
+  <div class="row">
+    <div class="card stat"><b>8</b>Books</div>
+    <div class="card stat"><b>21</b>Loans</div>
+    <div class="card stat"><b>8</b>Not returned</div>
+    <div class="card stat"><b>10</b>Borrowers</div>
+  </div>
+  <h3>Where would you like to go?</h3>
+  <div class="row">
+    <a class="card link-card" href="categories.html"><h3>📚 Book Categories</h3><p class="note">See which shelves are busiest.</p></a>
+    <a class="card link-card" href="entry.html"><h3>📝 Loan Entry Form</h3><p class="note">Add a loan and search all 21 records.</p></a>
+    <a class="card link-card" href="findings.html"><h3>📊 Findings</h3><p class="note">Two queries, three findings, one limitation.</p></a>
+  </div>
+  <div class="card">
+    <h3>Return status at a glance</h3>
+    <div class="meter"><div style="width:38%"></div></div>
+    <p class="note">8 of 21 loans (38%) are still not returned.</p>
+  </div>
+  <div class="card">
+    <h3>The database</h3>
+    <p class="note">Three related tables: Books, Borrowers, and Loans. Each loan is linked to a book through book_id and to a borrower through borrower_code.</p>
+    <div class="row">
+      <div class="table-wrap"><table><tr><th>Books</th></tr><tr><td>book_id</td></tr><tr><td>title</td></tr><tr><td>category</td></tr></table></div>
+      <div class="table-wrap"><table><tr><th>Borrowers</th></tr><tr><td>borrower_code</td></tr><tr><td>borrower_name</td></tr></table></div>
+      <div class="table-wrap"><table><tr><th>Loans</th></tr><tr><td>loan_id</td></tr><tr><td>book_id</td></tr><tr><td>borrower_code</td></tr><tr><td>loan_date</td></tr><tr><td>return_status</td></tr></table></div>
+    </div>
+  </div>
+</section>
+
+<footer>All books, borrowers and loans are fictional and created for demonstration only.</footer>
+</div>
+</body>
+</html>

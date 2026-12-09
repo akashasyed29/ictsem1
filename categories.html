@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShelfWise — Collection and Loans</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="logo">📖 ShelfWise <span>Library</span></div>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="categories.html" class="active">📚 Book Categories</a>
+    <a href="entry.html">📝 Loan Entry Form</a>
+    <a href="findings.html">📊 Findings</a>
+  </nav>
+</div>
+
+<div class="main" id="top">
+<section id="categories">
+  <h2>Book Categories</h2>
+  <p>Which shelves are busiest, and which titles keep leaving the building.</p>
+  <div class="row">
+    <div class="card stat" style="border-top:4px solid #6a4c93"><h3>Fiction</h3><b>8</b>loans<br><span class="note">3 not returned · 38% of loans</span></div>
+    <div class="card stat" style="border-top:4px solid #2a7f9e"><h3>Science</h3><b>4</b>loans<br><span class="note">2 not returned · 19% of loans</span></div>
+    <div class="card stat" style="border-top:4px solid #a86b16"><h3>History</h3><b>3</b>loans<br><span class="note">0 not returned · 14% of loans</span></div>
+    <div class="card stat" style="border-top:4px solid #2f7d5b"><h3>Technology</h3><b>6</b>loans<br><span class="note">3 not returned · 29% of loans</span></div>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>Book ID</th><th>Title</th><th>Category</th><th>Loans</th><th>Not returned</th></tr>
+    <tr><td>B01</td><td>The Silent Orchard</td><td><span class="badge fiction">Fiction</span></td><td>6</td><td>2</td></tr>
+    <tr><td>B02</td><td>Echoes of Saltmarsh</td><td><span class="badge fiction">Fiction</span></td><td>2</td><td>1</td></tr>
+    <tr><td>B03</td><td>Quantum Kitchen</td><td><span class="badge science">Science</span></td><td>3</td><td>2</td></tr>
+    <tr><td>B04</td><td>Tides &amp; Tectonics</td><td><span class="badge science">Science</span></td><td>1</td><td>0</td></tr>
+    <tr><td>B05</td><td>Empires of Dust</td><td><span class="badge history">History</span></td><td>2</td><td>0</td></tr>
+    <tr><td>B06</td><td>The Cartographer's Daughter</td><td><span class="badge history">History</span></td><td>1</td><td>0</td></tr>
+    <tr><td>B07</td><td>Code for Curious Minds</td><td><span class="badge technology">Technology</span></td><td>5</td><td>2</td></tr>
+    <tr><td>B08</td><td>Networks Unplugged</td><td><span class="badge technology">Technology</span></td><td>1</td><td>1</td></tr>
+  </table></div>
+</section>
+
+<footer>All books, borrowers and loans are fictional and created for demonstration only.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShelfWise — Collection and Loans</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="logo">📖 ShelfWise <span>Library</span></div>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="categories.html">📚 Book Categories</a>
+    <a href="entry.html" class="active">📝 Loan Entry Form</a>
+    <a href="findings.html">📊 Findings</a>
+  </nav>
+</div>
+
+<div class="main" id="top">
+<section id="entry">
+  <h2>Loan Entry Form</h2>
+  <form>
+    <label for="loan_id">loan_id:</label>
+    <input id="loan_id" name="loan_id" type="text" placeholder="L022">
+    <label for="book_id">book_id:</label>
+    <select id="book_id" name="book_id">
+      <option>B01</option><option>B02</option><option>B03</option><option>B04</option>
+      <option>B05</option><option>B06</option><option>B07</option><option>B08</option>
+    </select>
+    <label for="borrower_code">borrower_code:</label>
+    <input id="borrower_code" name="borrower_code" type="text" placeholder="BR111">
+    <label for="loan_date">loan_date:</label>
+    <input id="loan_date" name="loan_date" type="date">
+    <label for="return_status">return_status:</label>
+    <select id="return_status" name="return_status"><option>Returned</option><option>Not Returned</option></select>
+    <button type="button">Save loan</button>
+    <p class="note">Front-end demonstration only — this form is not connected to the database, and submitted information is not saved.</p>
+  </form>
+
+  <h3>All loan records (Loans table)</h3>
+  <div class="table-controls">
+    <input type="search" id="loanSearch" placeholder="Search by loan ID, book ID, borrower or date..." aria-label="Search loan records">
+    <select id="statusFilter" aria-label="Filter by return status">
+      <option value="all">All statuses</option>
+      <option value="Returned">Returned</option>
+      <option value="Not Returned">Not Returned</option>
+    </select>
+  </div>
+  <p id="tableMessage" class="table-message" role="status" aria-live="polite">Showing all 21 loan records.</p>
+  <div class="table-wrap">
+  <table id="loansTable">
+    <tr><th>Loan ID</th><th>Book ID</th><th>Borrower</th><th>Date</th><th>Status</th></tr>
+    <tr><td>L001</td><td>B01</td><td>BR101</td><td>2026-09-02</td><td><span class="yes">Returned</span></td></tr>
+    <tr><td>L002</td><td>B03</td><td>BR102</td><td>2026-09-04</td><td><span class="no">Not Returned</span></td></tr>
+    <tr><td>L003</td><td>B07</td><td>BR103</td><td>2026-09-05</td><td><span class="yes">Returned</span></td></tr>
+    <tr><td>L004</td><td>B01</td><td>BR104</td><td>2026-09-08</td><td><span class="no">Not Returned</span></td></tr>
+    <tr><td>L005</td><td>B05</td><td>BR101</td><td>2026-09-10</td><td><span class="yes">Returned</span></td></tr>
+    <tr><td>L006</td><td>B07</td><td>BR105</td><td>2026-09-12</td><td><span class="no">Not Returned</span></td></tr>
+    <tr><td>L007</td><td>B02</td><td>BR102</td><td>2026-09-15</td><td><span class="yes">Returned</span></td></tr>
+    <tr><td>L008</td><td>B03</td><td>BR106</td><td>2026-09-18</td><td><span class="yes">Returned</span></td></tr>
+    <tr><td>L009</td><td>B01</td><td>BR103</td><td>2026-09-21</td><td><span class="yes">Returned</span></td></tr>
+    <tr><td>L010</td><td>B08</td><td>BR107</td><td>2026-09-24</td><td><span class="no">Not Returned</span></td></tr>
+    <tr><td>L011</td><td>B07</td><td>BR101</td><td>2026-09-27</td><td><span class="yes">Returned</span></td></tr>
+    <tr><td>L012</td><td>B04</td><td>BR108</td><td>2026-10-01</td><td><span class="yes">Returned</span></td></tr>
+    <tr><td>L013</td><td>B01</td><td>BR105</td><td>2026-10-03</td><td><span class="no">Not Returned</span></td></tr>
+    <tr><td>L014</td><td>B06</td><td>BR104</td><td>2026-10-06</td><td><span class="yes">Returned</span></td></tr>
+    <tr><td>L015</td><td>B07</td><td>BR102</td><td>2026-10-09</td><td><span class="no">Not Returned</span></td></tr>
+    <tr><td>L016</td><td>B03</td><td>BR109</td><td>2026-10-12</td><td><span class="no">Not Returned</span></td></tr>
+    <tr><td>L017</td><td>B05</td><td>BR110</td><td>2026-10-15</td><td><span class="yes">Returned</span></td></tr>
+    <tr><td>L018</td><td>B01</td><td>BR106</td><td>2026-10-18</td><td><span class="yes">Returned</span></td></tr>
+    <tr><td>L019</td><td>B07</td><td>BR108</td><td>2026-10-21</td><td><span class="yes">Returned</span></td></tr>
+    <tr><td>L020</td><td>B02</td><td>BR103</td><td>2026-10-24</td><td><span class="no">Not Returned</span></td></tr>
+    <tr><td>L021</td><td>B01</td><td>BR107</td><td>2026-10-27</td><td><span class="yes">Returned</span></td></tr>
+    <tr id="noResultsRow" hidden><td colspan="5">No matching loan records found. Try another search or status.</td></tr>
+  </table>
+  </div>
+  <script>
+    const searchInput = document.getElementById('loanSearch');
+    const statusFilter = document.getElementById('statusFilter');
+    const loansTable = document.getElementById('loansTable');
+    const tableMessage = document.getElementById('tableMessage');
+    const noResultsRow = document.getElementById('noResultsRow');
+
+    function filterLoans() {
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      const selectedStatus = statusFilter.value;
+      const rows = Array.from(loansTable.querySelectorAll('tr')).filter(row =>
+        row !== noResultsRow && row.querySelector('td')
+      );
+      let visibleCount = 0;
+
+      rows.forEach(row => {
+        const rowText = row.innerText.toLowerCase();
+        const statusText = row.cells[4].innerText.trim();
+        const matchesSearch = rowText.includes(searchTerm);
+        const matchesStatus = selectedStatus === 'all' || statusText === selectedStatus;
+        const showRow = matchesSearch && matchesStatus;
+        row.hidden = !showRow;
+        if (showRow) visibleCount++;
+      });
+
+      noResultsRow.hidden = visibleCount !== 0;
+      if (visibleCount === 0) {
+        tableMessage.textContent = 'No records match your search. Please check your search text or selected status.';
+      } else {
+        tableMessage.textContent = `Showing ${visibleCount} of ${rows.length} loan records.`;
+      }
+    }
+
+    searchInput.addEventListener('input', filterLoans);
+    statusFilter.addEventListener('change', filterLoans);
+  </script>
+</section>
+
+<footer>All books, borrowers and loans are fictional and created for demonstration only.</footer>
+</div>
+</body>
+</html>
